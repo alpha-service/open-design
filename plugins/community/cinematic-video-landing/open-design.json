@@ -1,0 +1,140 @@
+{
+  "$schema": "https://open-design.ai/schemas/plugin.v1.json",
+  "specVersion": "1.0.0",
+  "name": "cinematic-video-landing",
+  "title": "Cinematic Video Landing",
+  "version": "0.1.0",
+  "description": "Dark, filmic single-file landing page built around two real videos: an ambient hero loop with a parallax/veil scroll handoff, and a scroll-scrubbed before→after transformation the visitor \"plays\" by scrolling. Vanilla JS + optional Lenis smooth-scroll, no build step. Honors prefers-reduced-motion with static posters.",
+  "author": {
+    "name": "Alpha Services Benelux",
+    "url": "https://github.com/alpha-service"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/alpha-service/cinematic-video-landing",
+  "tags": [
+    "landing",
+    "web",
+    "prototype",
+    "cinematic",
+    "video",
+    "scrollytelling",
+    "scroll-scrub",
+    "dark",
+    "premium",
+    "renovation"
+  ],
+  "plugin": {
+    "repo": "https://github.com/alpha-service/cinematic-video-landing"
+  },
+  "compat": {
+    "agentSkills": [
+      { "path": "./SKILL.md" }
+    ]
+  },
+  "od": {
+    "kind": "scenario",
+    "taskKind": "new-generation",
+    "mode": "prototype",
+    "scenario": "marketing",
+    "surface": "web",
+    "preview": {
+      "type": "html",
+      "entry": "./examples/alpha-services-cinematic.html",
+      "poster": "./examples/video/hero_main_poster.jpg"
+    },
+    "useCase": {
+      "query": {
+        "en": "Build a premium, cinematic single-file landing page for {{company}} ({{sector}}) aimed at {{audience}}, in {{language}}. Dark, filmic and desaturated with one restrained accent ({{accent}}) and a {{tone}} feel. The whole page is built around two real videos: an ambient hero loop that scales, parallaxes and veils on scroll-out, and a scroll-scrubbed before→after transformation the visitor 'plays' by scrolling (pin it, tie video.currentTime to scroll progress, never autoplay it). Vanilla JS + optional Lenis smooth-scroll, no build step. Honor prefers-reduced-motion with static posters. Hero video: {{heroVideo}}. Transformation video: {{transformVideo}}.",
+        "fr": "Crée une landing page cinématique premium en un seul fichier pour {{company}} ({{sector}}), destinée à {{audience}}, en {{language}}. Sombre, filmique et désaturée, avec un seul accent maîtrisé ({{accent}}) et une ambiance {{tone}}. Toute la page tourne autour de deux vraies vidéos : un hero en boucle qui se met à l'échelle, parallaxe et se voile au scroll, et une transformation avant→après pilotée au scroll que le visiteur 'joue' en défilant (épinglée, currentTime lié à la progression, jamais en autoplay). JS vanilla + Lenis optionnel, sans build. Respecte prefers-reduced-motion avec des posters statiques. Vidéo hero : {{heroVideo}}. Vidéo transformation : {{transformVideo}}."
+      },
+      "exampleOutputs": [
+        {
+          "path": "./examples/alpha-services-cinematic.html",
+          "title": "Alpha Services Benelux — cinematic landing"
+        }
+      ]
+    },
+    "context": {
+      "assets": [
+        "./examples/alpha-services-cinematic.html"
+      ]
+    },
+    "pipeline": {
+      "stages": [
+        {
+          "id": "discovery",
+          "atoms": ["discovery-question-form"]
+        },
+        {
+          "id": "generate",
+          "atoms": ["file-write", "live-artifact"]
+        },
+        {
+          "id": "critique",
+          "atoms": ["critique-theater"],
+          "repeat": true,
+          "until": "critique.score >= 4 || iterations >= 2"
+        }
+      ]
+    },
+    "inputs": [
+      {
+        "name": "company",
+        "label": "Company / brand",
+        "type": "string",
+        "required": true,
+        "placeholder": "Alpha Services Benelux",
+        "default": "the user's brand"
+      },
+      {
+        "name": "sector",
+        "label": "Sector / what they do",
+        "type": "string",
+        "placeholder": "rénovation générale & services techniques",
+        "default": "the user's sector"
+      },
+      {
+        "name": "audience",
+        "label": "Audience",
+        "type": "string",
+        "placeholder": "Belgian homeowners",
+        "default": "the target audience"
+      },
+      {
+        "name": "language",
+        "label": "Copy language",
+        "type": "select",
+        "options": ["French", "Dutch", "English", "German"],
+        "default": "French"
+      },
+      {
+        "name": "accent",
+        "label": "Single accent colour",
+        "type": "string",
+        "placeholder": "muted brick-red #b5453a",
+        "default": "a single restrained accent"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": ["premium / cinematic", "editorial / refined", "tech / utility"],
+        "default": "premium / cinematic"
+      },
+      {
+        "name": "heroVideo",
+        "label": "Hero loop video (ambient, landscape, muted)",
+        "type": "file"
+      },
+      {
+        "name": "transformVideo",
+        "label": "Transformation video (continuous before→after dolly, to scroll-scrub)",
+        "type": "file"
+      }
+    ],
+    "capabilities": [
+      "prompt:inject",
+      "fs:write"
+    ]
+  }
+}

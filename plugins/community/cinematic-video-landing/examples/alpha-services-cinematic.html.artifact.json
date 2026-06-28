@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "generated-plugin/examples/alpha-services-cinematic.html",
+  "entry": "generated-plugin/examples/alpha-services-cinematic.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-06-28T02:56:13.746Z",
+  "updatedAt": "2026-06-28T02:56:13.746Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}
